@@ -1,0 +1,65 @@
+name: Render Anime Shot
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "index.html"
+      - "dialogue.txt"
+      - "assets/**"
+
+permissions:
+  contents: read
+
+env:
+  HYPERFRAMES_NO_TELEMETRY: "1"
+  HYPERFRAMES_SKIP_SKILLS: "1"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install FFmpeg, edge-tts & local GSAP
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-venv
+          python3 -m venv /tmp/edge-tts-venv
+          /tmp/edge-tts-venv/bin/pip install --upgrade edge-tts
+          npm install --prefix /tmp/vendor gsap
+          mkdir -p assets
+          cp /tmp/vendor/node_modules/gsap/dist/gsap.min.js assets/gsap.min.js
+
+      - name: Generate voiceover & subtitles
+        run: |
+          if [ -s dialogue.txt ]; then
+            /tmp/edge-tts-venv/bin/edge-tts \
+              --voice en-US-ChristopherNeural \
+              --text "$(cat dialogue.txt)" \
+              --write-media assets/voice.mp3 \
+              --write-subtitles assets/voice.srt
+          fi
+
+      - name: Ensure headless Chrome & validate scene
+        run: |
+          npx --yes hyperframes browser ensure
+          npx --yes hyperframes doctor || true
+          npx --yes hyperframes lint
+          npx --yes hyperframes check
+
+      - name: Render final.mp4
+        run: npx --yes hyperframes render --no-browser-gpu --output final.mp4
+
+      - name: Upload final.mp4
+        uses: actions/upload-artifact@v7
+        with:
+          path: final.mp4
+          archive: false

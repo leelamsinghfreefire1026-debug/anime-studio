@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <title>Anime Studio Test Shot</title>
+  <script src="assets/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0c0a14;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    #shot-1 {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+    }
+    #scene-main { position: absolute; inset: 0; overflow: hidden; }
+    #camera {
+      position: absolute; left: 0; top: 0;
+      width: 1920px; height: 1080px;
+      transform-origin: 960px 540px;
+    }
+    #sky {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, #0c0a18 0%, #2a1432 45%, #8f2f2b 82%, #e87a3d 100%);
+    }
+    #moon {
+      position: absolute; left: 720px; top: 120px;
+      width: 480px; height: 480px; border-radius: 50%;
+      background: radial-gradient(circle, #fff3cf 0%, #f6a256 62%, #d84b2a 100%);
+      box-shadow: 0 0 120px rgba(246, 162, 86, 0.75);
+    }
+    .layer-svg {
+      position: absolute; left: -120px; top: 0;
+      width: 2160px; height: 1080px;
+    }
+    #speed-lines {
+      position: absolute; left: 0; top: 0;
+      width: 1920px; height: 1080px;
+      opacity: 0; transform-origin: 960px 540px;
+    }
+    #ninja {
+      position: absolute; left: 690px; top: 290px;
+      width: 560px; height: 560px;
+      transform-origin: 280px 300px;
+    }
+    #energy-orb {
+      position: absolute; left: 880px; top: 500px;
+      width: 170px; height: 170px; border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #7ce8ff 35%, #1685ff 70%, rgba(22, 133, 255, 0) 100%);
+      box-shadow: 0 0 80px rgba(60, 190, 255, 0.95);
+      opacity: 0; transform-origin: 85px 85px;
+    }
+    #impact-flash {
+      position: absolute; inset: 0;
+      background: #fff; opacity: 0; pointer-events: none;
+    }
+    #sub-box {
+      position: absolute; left: 160px; bottom: 84px;
+      width: 1600px; text-align: center; color: #fff;
+      font-size: 52px; font-weight: 800; letter-spacing: 1px;
+      text-shadow: 0 4px 18px rgba(0,0,0,.95), 0 0 4px #000;
+      opacity: 0;
+    }
+    #letterbox-top, #letterbox-bottom {
+      position: absolute; left: 0; width: 1920px;
+      height: 58px; background: #000; z-index: 20;
+    }
+    #letterbox-top { top: 0; }
+    #letterbox-bottom { bottom: 0; }
+  </style>
+</head>
+<body>
+  <div id="shot-1" data-composition-id="shot-1" data-start="0" data-duration="8" data-width="1920" data-height="1080" data-fps="30">
+    <div id="scene-main" class="clip" data-start="0" data-duration="8" data-track-index="1">
+      <div id="camera">
+        <div id="sky"></div>
+        <div id="moon"></div>
+        <!-- Far mountains -->
+        <svg id="bg-far" class="layer-svg" viewBox="0 0 2160 1080">
+          <polygon points="0,1080 0,680 280,520 560,640 900,450 1240,610 1560,480 1890,620 2160,510 2160,1080" fill="#231229" />
+        </svg>
+        <!-- Mid cliffs and jagged rocks -->
+        <svg id="bg-mid" class="layer-svg" viewBox="0 0 2160 1080">
+          <polygon points="0,1080 0,770 220,690 430,800 720,620 1020,760 1380,660 1680,780 1980,640 2160,720 2160,1080" fill="#140b18" />
+        </svg>
+        <!-- Speed lines -->
+        <svg id="speed-lines" viewBox="0 0 1920 1080">
+          <g stroke="#fff8e8" stroke-linecap="round">
+            <line x1="960" y1="540" x2="100" y2="60" stroke-width="5" />
+            <line x1="960" y1="540" x2="420" y2="0" stroke-width="3" />
+            <line x1="960" y1="540" x2="960" y2="0" stroke-width="6" />
+            <line x1="960" y1="540" x2="1520" y2="0" stroke-width="4" />
+            <line x1="960" y1="540" x2="1920" y2="120" stroke-width="7" />
+            <line x1="960" y1="540" x2="1920" y2="540" stroke-width="5" />
+            <line x1="960" y1="540" x2="1920" y2="960" stroke-width="6" />
+            <line x1="960" y1="540" x2="1480" y2="1080" stroke-width="4" />
+            <line x1="960" y1="540" x2="460" y2="1080" stroke-width="5" />
+            <line x1="960" y1="540" x2="0" y2="980" stroke-width="7" />
+            <line x1="960" y1="540" x2="0" y2="520" stroke-width="4" />
+            <line x1="960" y1="540" x2="60" y2="260" stroke-width="3" />
+          </g>
+        </svg>
+        <!-- Original shinobi silhouette -->
+        <svg id="ninja" viewBox="0 0 560 560">
+          <path id="scarf" d="M250,185 C190,150 110,165 30,220 C85,205 140,210 190,235 C120,255 65,295 25,355 C95,305 170,275 265,245 Z" fill="#d92b3a" />
+          <path d="M270,155 L325,165 L350,235 L425,270 L395,305 L335,280 L365,410 L445,495 L385,515 L315,435 L270,400 L225,470 L145,510 L115,475 L195,410 L215,280 L165,305 L145,270 L225,220 Z" fill="#09070e" />
+          <path d="M255,165 L235,130 L262,135 L268,95 L292,122 L322,95 L320,130 L355,125 L332,160 Z" fill="#09070e" />
+          <polygon points="300,152 324,148 316,160" fill="#7ce8ff" />
+        </svg>
+        <!-- Foreground ledge -->
+        <svg id="bg-near" class="layer-svg" viewBox="0 0 2160 1080">
+          <polygon points="0,1080 0,880 390,820 790,900 1320,830 1750,870 2160,810 2160,1080" fill="#050307" />
+        </svg>
+        <div id="energy-orb"></div>
+      </div>
+      <div id="impact-flash"></div>
+      <div id="sub-box">This ends tonight. Feel the storm before it strikes.</div>
+      <div id="letterbox-top"></div>
+      <div id="letterbox-bottom"></div>
+    </div>
+    <audio id="voice" class="clip" src="assets/voice.mp3" data-start="0.8" data-volume="1" data-track-index="4"></audio>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Slow dramatic camera push and layered parallax.
+    tl.fromTo("#camera", { scale: 1, x: 0, y: 0 }, { scale: 1.12, x: -18, y: -10, duration: 4.9, ease: "power1.inOut" }, 0);
+    tl.fromTo("#moon", { scale: 1, y: 12 }, { scale: 1.08, y: -18, duration: 7.9, ease: "none" }, 0);
+    tl.fromTo("#bg-far", { x: 0 }, { x: -45, duration: 7.9, ease: "none" }, 0);
+    tl.fromTo("#bg-mid", { x: 0 }, { x: -105, duration: 7.9, ease: "none" }, 0);
+    tl.fromTo("#bg-near", { x: 0 }, { x: -175, duration: 7.9, ease: "none" }, 0);
+
+    // Shinobi entrance and scarf movement.
+    tl.fromTo("#ninja", { x: -90, y: 24, scale: 0.94, opacity: 1 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.65, ease: "power3.out" }, 0);
+    tl.fromTo("#scarf", { rotation: -3, transformOrigin: "250px 210px" }, { rotation: 6, duration: 0.45, ease: "steps(4)", yoyo: true, repeat: 15 }, 0);
+
+    // Subtitle appears with the voiceover.
+    tl.fromTo("#sub-box", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 0.8);
+    tl.to("#sub-box", { opacity: 0, duration: 0.25, ease: "power2.in" }, 4.7);
+
+    // Energy charge and speed-line accent.
+    tl.fromTo("#energy-orb", { scale: 0.1, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.6, ease: "power2.in" }, 3.2);
+    tl.fromTo("#speed-lines", { opacity: 0, scale: 1.2 }, { opacity: 0.72, scale: 1, duration: 0.35, ease: "power2.out" }, 4.5);
+
+    // One-frame monochrome impact flash at 30 fps, followed by the energy burst.
+    tl.set("#impact-flash", { opacity: 1, backgroundColor: "#fff", filter: "grayscale(1)" }, 5.0);
+    tl.set("#impact-flash", { opacity: 0 }, 5.0334);
+    tl.fromTo("#energy-orb", { scale: 1, opacity: 1 }, { scale: 9.5, opacity: 0, duration: 0.55, ease: "power3.out" }, 5.0);
+    tl.fromTo("#ninja", { x: 0, scale: 1 }, { x: 60, scale: 1.18, duration: 0.22, ease: "power4.out" }, 5.0);
+
+    // Deterministic impact camera shake.
+    tl.fromTo("#camera", { x: -18, y: -10, scale: 1.12 }, { x: -42, y: 16, scale: 1.17, duration: 0.06, ease: "none" }, 5.0);
+    tl.fromTo("#camera", { x: -42, y: 16 }, { x: 18, y: -22, duration: 0.06, ease: "none" }, 5.06);
+    tl.fromTo("#camera", { x: 18, y: -22 }, { x: -12, y: 8, duration: 0.07, ease: "none" }, 5.12);
+    tl.fromTo("#camera", { x: -12, y: 8 }, { x: 0, y: 0, scale: 1.14, duration: 0.2, ease: "power2.out" }, 5.19);
+
+    tl.to("#speed-lines", { opacity: 0, duration: 0.7, ease: "power2.out" }, 5.8);
+    tl.to("#camera", { opacity: 0, duration: 0.4, ease: "power1.in" }, 7.5);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["shot-1"] = tl;
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "Anime Edit Studio",
+  "short_name": "Anime Edit",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090b14",
+  "theme_color": "#090b14",
+  "description": "Free mobile anime video editor",
+  "icons": []
+}

@@ -1,171 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=1920, height=1080" />
-  <title>Anime Studio Test Shot</title>
-  <script src="assets/gsap.min.js"></script>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      width: 1920px;
-      height: 1080px;
-      overflow: hidden;
-      background: #0c0a14;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-    #shot-1 {
-      position: relative;
-      width: 1920px;
-      height: 1080px;
-      overflow: hidden;
-    }
-    #scene-main { position: absolute; inset: 0; overflow: hidden; }
-    #camera {
-      position: absolute; left: 0; top: 0;
-      width: 1920px; height: 1080px;
-      transform-origin: 960px 540px;
-    }
-    #sky {
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, #0c0a18 0%, #2a1432 45%, #8f2f2b 82%, #e87a3d 100%);
-    }
-    #moon {
-      position: absolute; left: 720px; top: 120px;
-      width: 480px; height: 480px; border-radius: 50%;
-      background: radial-gradient(circle, #fff3cf 0%, #f6a256 62%, #d84b2a 100%);
-      box-shadow: 0 0 120px rgba(246, 162, 86, 0.75);
-    }
-    .layer-svg {
-      position: absolute; left: -120px; top: 0;
-      width: 2160px; height: 1080px;
-    }
-    #speed-lines {
-      position: absolute; left: 0; top: 0;
-      width: 1920px; height: 1080px;
-      opacity: 0; transform-origin: 960px 540px;
-    }
-    #ninja {
-      position: absolute; left: 690px; top: 290px;
-      width: 560px; height: 560px;
-      transform-origin: 280px 300px;
-    }
-    #energy-orb {
-      position: absolute; left: 880px; top: 500px;
-      width: 170px; height: 170px; border-radius: 50%;
-      background: radial-gradient(circle, #ffffff 0%, #7ce8ff 35%, #1685ff 70%, rgba(22, 133, 255, 0) 100%);
-      box-shadow: 0 0 80px rgba(60, 190, 255, 0.95);
-      opacity: 0; transform-origin: 85px 85px;
-    }
-    #impact-flash {
-      position: absolute; inset: 0;
-      background: #fff; opacity: 0; pointer-events: none;
-    }
-    #sub-box {
-      position: absolute; left: 160px; bottom: 84px;
-      width: 1600px; text-align: center; color: #fff;
-      font-size: 52px; font-weight: 800; letter-spacing: 1px;
-      text-shadow: 0 4px 18px rgba(0,0,0,.95), 0 0 4px #000;
-      opacity: 0;
-    }
-    #letterbox-top, #letterbox-bottom {
-      position: absolute; left: 0; width: 1920px;
-      height: 58px; background: #000; z-index: 20;
-    }
-    #letterbox-top { top: 0; }
-    #letterbox-bottom { bottom: 0; }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b14"><meta name="description" content="Free mobile anime video editor with motion, effects and audio sync.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Anime Edit Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#090b14;--panel:#121725;--panel2:#1a2233;--line:#28334a;--txt:#edf3ff;--muted:#9eabc3;--cyan:#5de1ff;--violet:#a58bff;--pink:#ff6cba}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#22234a 0,transparent 40%),var(--bg);color:var(--txt);font:14px system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:10px;padding:10px 12px;font-weight:650}button:active{transform:scale(.98)}button.primary{background:linear-gradient(120deg,#167caa,#6848bd);border:0}button:disabled{opacity:.45}header{padding:16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090b14ed;backdrop-filter:blur(12px);z-index:5}header strong{font-size:17px;letter-spacing:.3px}header small{display:block;color:var(--muted);font-size:11px}.brand{display:flex;gap:10px;align-items:center}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#09101a;font-weight:900;font-size:18px}.wrap{max-width:980px;margin:auto;padding:14px;display:grid;gap:14px}.panel{background:linear-gradient(145deg,#151c2b,#101522);border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:0 10px 30px #0003}.panel h2{font-size:14px;margin:0 0 11px;letter-spacing:.3px}.preview{background:#03050a;border-radius:12px;overflow:hidden;position:relative;aspect-ratio:16/9;display:grid;place-items:center}.preview canvas{width:100%;height:100%;object-fit:contain}.hint{color:var(--muted);text-align:center;padding:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.field{display:grid;gap:5px;color:var(--muted);font-size:12px}.field select,.field input{width:100%;background:#0b1120;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:9px;min-width:0}.clip{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px;background:#0c1321;border:1px solid var(--line);border-radius:11px;margin-top:8px}.clip strong{font-size:13px;overflow-wrap:anywhere}.clip small{color:var(--muted)}.clip-actions{display:flex;gap:5px;align-items:center}.clip-actions button{padding:7px 9px}.trim{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.toggle{display:flex;align-items:center;gap:8px;background:#0c1321;padding:10px;border:1px solid var(--line);border-radius:10px}.toggle input{accent-color:#8e75ff}.toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.status{font-size:12px;color:var(--muted);min-height:18px;margin-top:8px}.meter{height:5px;background:#252d40;border-radius:9px;overflow:hidden;margin-top:7px}.meter>i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet))}.foot{color:var(--muted);font-size:11px;line-height:1.5;text-align:center;padding:8px}.tag{font-size:10px;color:var(--cyan);border:1px solid #285568;border-radius:99px;padding:3px 7px}@media(min-width:760px){.wrap{grid-template-columns:1.2fr .8fr;align-items:start}.left{display:grid;gap:14px}.right{display:grid;gap:14px}.controls{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
-  <div id="shot-1" data-composition-id="shot-1" data-start="0" data-duration="8" data-width="1920" data-height="1080" data-fps="30">
-    <div id="scene-main" class="clip" data-start="0" data-duration="8" data-track-index="1">
-      <div id="camera">
-        <div id="sky"></div>
-        <div id="moon"></div>
-        <!-- Far mountains -->
-        <svg id="bg-far" class="layer-svg" viewBox="0 0 2160 1080">
-          <polygon points="0,1080 0,680 280,520 560,640 900,450 1240,610 1560,480 1890,620 2160,510 2160,1080" fill="#231229" />
-        </svg>
-        <!-- Mid cliffs and jagged rocks -->
-        <svg id="bg-mid" class="layer-svg" viewBox="0 0 2160 1080">
-          <polygon points="0,1080 0,770 220,690 430,800 720,620 1020,760 1380,660 1680,780 1980,640 2160,720 2160,1080" fill="#140b18" />
-        </svg>
-        <!-- Speed lines -->
-        <svg id="speed-lines" viewBox="0 0 1920 1080">
-          <g stroke="#fff8e8" stroke-linecap="round">
-            <line x1="960" y1="540" x2="100" y2="60" stroke-width="5" />
-            <line x1="960" y1="540" x2="420" y2="0" stroke-width="3" />
-            <line x1="960" y1="540" x2="960" y2="0" stroke-width="6" />
-            <line x1="960" y1="540" x2="1520" y2="0" stroke-width="4" />
-            <line x1="960" y1="540" x2="1920" y2="120" stroke-width="7" />
-            <line x1="960" y1="540" x2="1920" y2="540" stroke-width="5" />
-            <line x1="960" y1="540" x2="1920" y2="960" stroke-width="6" />
-            <line x1="960" y1="540" x2="1480" y2="1080" stroke-width="4" />
-            <line x1="960" y1="540" x2="460" y2="1080" stroke-width="5" />
-            <line x1="960" y1="540" x2="0" y2="980" stroke-width="7" />
-            <line x1="960" y1="540" x2="0" y2="520" stroke-width="4" />
-            <line x1="960" y1="540" x2="60" y2="260" stroke-width="3" />
-          </g>
-        </svg>
-        <!-- Original shinobi silhouette -->
-        <svg id="ninja" viewBox="0 0 560 560">
-          <path id="scarf" d="M250,185 C190,150 110,165 30,220 C85,205 140,210 190,235 C120,255 65,295 25,355 C95,305 170,275 265,245 Z" fill="#d92b3a" />
-          <path d="M270,155 L325,165 L350,235 L425,270 L395,305 L335,280 L365,410 L445,495 L385,515 L315,435 L270,400 L225,470 L145,510 L115,475 L195,410 L215,280 L165,305 L145,270 L225,220 Z" fill="#09070e" />
-          <path d="M255,165 L235,130 L262,135 L268,95 L292,122 L322,95 L320,130 L355,125 L332,160 Z" fill="#09070e" />
-          <polygon points="300,152 324,148 316,160" fill="#7ce8ff" />
-        </svg>
-        <!-- Foreground ledge -->
-        <svg id="bg-near" class="layer-svg" viewBox="0 0 2160 1080">
-          <polygon points="0,1080 0,880 390,820 790,900 1320,830 1750,870 2160,810 2160,1080" fill="#050307" />
-        </svg>
-        <div id="energy-orb"></div>
-      </div>
-      <div id="impact-flash"></div>
-      <div id="sub-box">This ends tonight. Feel the storm before it strikes.</div>
-      <div id="letterbox-top"></div>
-      <div id="letterbox-bottom"></div>
-    </div>
-    <audio id="voice" class="clip" src="assets/voice.mp3" data-start="0.8" data-volume="1" data-track-index="4"></audio>
-  </div>
-  <script>
-    const tl = gsap.timeline({ paused: true });
-
-    // Slow dramatic camera push and layered parallax.
-    tl.fromTo("#camera", { scale: 1, x: 0, y: 0 }, { scale: 1.12, x: -18, y: -10, duration: 4.9, ease: "power1.inOut" }, 0);
-    tl.fromTo("#moon", { scale: 1, y: 12 }, { scale: 1.08, y: -18, duration: 7.9, ease: "none" }, 0);
-    tl.fromTo("#bg-far", { x: 0 }, { x: -45, duration: 7.9, ease: "none" }, 0);
-    tl.fromTo("#bg-mid", { x: 0 }, { x: -105, duration: 7.9, ease: "none" }, 0);
-    tl.fromTo("#bg-near", { x: 0 }, { x: -175, duration: 7.9, ease: "none" }, 0);
-
-    // Shinobi entrance and scarf movement.
-    tl.fromTo("#ninja", { x: -90, y: 24, scale: 0.94, opacity: 1 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.65, ease: "power3.out" }, 0);
-    tl.fromTo("#scarf", { rotation: -3, transformOrigin: "250px 210px" }, { rotation: 6, duration: 0.45, ease: "steps(4)", yoyo: true, repeat: 15 }, 0);
-
-    // Subtitle appears with the voiceover.
-    tl.fromTo("#sub-box", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 0.8);
-    tl.to("#sub-box", { opacity: 0, duration: 0.25, ease: "power2.in" }, 4.7);
-
-    // Energy charge and speed-line accent.
-    tl.fromTo("#energy-orb", { scale: 0.1, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.6, ease: "power2.in" }, 3.2);
-    tl.fromTo("#speed-lines", { opacity: 0, scale: 1.2 }, { opacity: 0.72, scale: 1, duration: 0.35, ease: "power2.out" }, 4.5);
-
-    // One-frame monochrome impact flash at 30 fps, followed by the energy burst.
-    tl.set("#impact-flash", { opacity: 1, backgroundColor: "#fff", filter: "grayscale(1)" }, 5.0);
-    tl.set("#impact-flash", { opacity: 0 }, 5.0334);
-    tl.fromTo("#energy-orb", { scale: 1, opacity: 1 }, { scale: 9.5, opacity: 0, duration: 0.55, ease: "power3.out" }, 5.0);
-    tl.fromTo("#ninja", { x: 0, scale: 1 }, { x: 60, scale: 1.18, duration: 0.22, ease: "power4.out" }, 5.0);
-
-    // Deterministic impact camera shake.
-    tl.fromTo("#camera", { x: -18, y: -10, scale: 1.12 }, { x: -42, y: 16, scale: 1.17, duration: 0.06, ease: "none" }, 5.0);
-    tl.fromTo("#camera", { x: -42, y: 16 }, { x: 18, y: -22, duration: 0.06, ease: "none" }, 5.06);
-    tl.fromTo("#camera", { x: 18, y: -22 }, { x: -12, y: 8, duration: 0.07, ease: "none" }, 5.12);
-    tl.fromTo("#camera", { x: -12, y: 8 }, { x: 0, y: 0, scale: 1.14, duration: 0.2, ease: "power2.out" }, 5.19);
-
-    tl.to("#speed-lines", { opacity: 0, duration: 0.7, ease: "power2.out" }, 5.8);
-    tl.to("#camera", { opacity: 0, duration: 0.4, ease: "power1.in" }, 7.5);
-
-    window.__timelines = window.__timelines || {};
-    window.__timelines["shot-1"] = tl;
-  </script>
-</body>
-</html>
+<header><div class="brand"><div class="logo">A</div><div><strong>ANIME EDIT STUDIO</strong><small>Mobile-first • Free • Local editing</small></div></div><span class="tag">ALPHA 0.1</span></header>
+<main class="wrap">
+<div class="left">
+<section class="panel"><div class="row between"><h2>PREVIEW MONITOR</h2><span class="tag" id="previewMode">16:9 • 720p</span></div><div class="preview"><canvas id="stage" width="1280" height="720"></canvas><div class="hint" id="emptyHint">Import your clips to begin editing.</div></div><div class="row" style="margin-top:10px"><button class="primary" id="playBtn">▶ Preview</button><button id="stopBtn">■ Stop</button><button id="addClipsBtn">＋ Add clips</button><input id="clipsInput" type="file" accept="video/*" multiple hidden></div><div class="status" id="playStatus">Ready. Your files stay in this browser session.</div></section>
+<section class="panel"><div class="row between"><h2>CLIP TIMELINE</h2><span class="tag" id="totalTime">0.0 sec</span></div><div id="clipList"><div class="hint">No clips yet. Add two or more clips to build a sequence.</div></div></section>
+</div>
+<div class="right">
+<section class="panel"><h2>PROJECT SETTINGS</h2><div class="controls"><label class="field">Aspect ratio<select id="ratio"><option value="16:9">16:9 YouTube</option><option value="9:16">9:16 Reels / Shorts</option><option value="1:1">1:1 Square</option></select></label><label class="field">Export size<select id="size"><option value="720">720p (recommended)</option><option value="540">540p (lighter)</option><option value="1080">1080p (heavy)</option></select></label><label class="field">Motion preset<select id="motion"><option value="none">No motion</option><option value="push">Cinematic push-in</option><option value="shake">Action camera shake</option><option value="pan">Dynamic side pan</option><option value="pulse">Energy pulse</option></select></label><label class="field">Effect intensity<input id="intensity" type="range" min="0" max="100" value="55"></label></div></section>
+<section class="panel"><h2>ANIME EFFECTS</h2><div class="toggles">
+<label class="toggle"><input type="checkbox" id="glow" checked> Energy glow</label><label class="toggle"><input type="checkbox" id="flash"> Impact flash</label><label class="toggle"><input type="checkbox" id="speed"> Speed lines</label><label class="toggle"><input type="checkbox" id="particles" checked> Particles</label><label class="toggle"><input type="checkbox" id="vignette" checked> Cinematic vignette</label><label class="toggle"><input type="checkbox" id="shake"> Impact shake</label>
+</div><div class="status">Effects are rendered over the video preview and included in export.</div></section>
+<section class="panel"><div class="row between"><h2>AUDIO SYNC</h2><span class="tag">MUSIC / VOICE</span></div><input id="audioInput" type="file" accept="audio/*" style="width:100%;font-size:12px"><div class="controls"><label class="field">Audio start (sec)<input id="audioStart" type="number" min="0" step=".1" value="0"></label><label class="field">Audio volume<input id="audioVol" type="range" min="0" max="100" value="80"></label></div><div id="audioName" class="status">No audio track loaded.</div></section>
+<section class="panel"><h2>EXPORT</h2><div class="row"><button class="primary" id="exportBtn" disabled>⬇ Export video</button><button id="installBtn" hidden>Install app</button></div><div class="meter"><i id="progress"></i></div><div class="status" id="exportStatus">Export creates a WebM video. MP4 export is planned for a later version.</div><div class="foot">Keep this tab open during export. For best results use short clips and 540p/720p on phones.</div></section>
+</div>
+<div class="foot" style="grid-column:1/-1">Anime Edit Studio is an independent project. No paid API or cloud rendering required. Files are processed locally where browser support allows.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id), canvas=$('stage'),ctx=canvas.getContext('2d');
+let clips=[],audioFile=null,audioUrl=null,playing=false,raf=0,startAt=0,elapsed=0,currentIndex=0,video=document.createElement('video'),audioCtx=null,mediaRecorder=null,recorded=[],installPrompt=null;
+video.playsInline=true;video.muted=true;video.preload='auto';video.crossOrigin='anonymous';
+const fmt=s=>Number.isFinite(s)?s.toFixed(1)+'s':'?';
+function total(){return clips.reduce((n,c)=>n+Math.max(.1,c.end-c.start),0)}
+function setStatus(t){$('playStatus').textContent=t}
+function drawCover(v){const cw=canvas.width,ch=canvas.height;if(!v.videoWidth)return;const scale=Math.max(cw/v.videoWidth,ch/v.videoHeight),w=v.videoWidth*scale,h=v.videoHeight*scale;ctx.drawImage(v,(cw-w)/2,(ch-h)/2,w,h)}
+function renderFrame(t){if(!video.videoWidth){ctx.fillStyle='#03050a';ctx.fillRect(0,0,canvas.width,canvas.height);return}const intensity=+$('intensity').value/100,m=$('motion').value;let dx=0,dy=0,scale=1;if(m==='push')scale=1+.07*Math.min(1,t/total());if(m==='pan')dx=Math.sin(t*1.3)*canvas.width*.035;if(m==='shake'||$('shake').checked){dx+=(Math.random()-.5)*22*intensity;dy+=(Math.random()-.5)*18*intensity}if(m==='pulse')scale=1+Math.sin(t*8)*.018*intensity;ctx.save();ctx.translate(canvas.width/2+dx,canvas.height/2+dy);ctx.scale(scale,scale);drawCover(video);ctx.restore();
+if($('glow').checked){ctx.save();ctx.globalCompositeOperation='screen';ctx.fillStyle='rgba(65,155,255,'+(.035+intensity*.0008)+')';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.restore()}
+if($('speed').checked){ctx.save();ctx.strokeStyle='rgba(220,245,255,'+(.12+intensity*.002)+')';ctx.lineWidth=2;for(let i=0;i<18;i++){let x=(i*137+t*360)%canvas.width,y=(i*83)%canvas.height;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-95,y-24);ctx.stroke()}ctx.restore()}
+if($('particles').checked){ctx.save();for(let i=0;i<35;i++){let x=(i*173+t*(35+i%5)*8)%canvas.width,y=(i*97+Math.sin(t*2+i)*35)%canvas.height;ctx.fillStyle=i%2?'rgba(102,211,255,.55)':'rgba(190,145,255,.5)';ctx.beginPath();ctx.arc(x,y,1.5+(i%3),0,Math.PI*2);ctx.fill()}ctx.restore()}
+if($('flash').checked&&Math.sin(t*5)>0.94){ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(0,0,canvas.width,canvas.height)}
+if($('vignette').checked){const g=ctx.createRadialGradient(canvas.width/2,canvas.height/2,canvas.height*.18,canvas.width/2,canvas.height/2,canvas.width*.68);g.addColorStop(0,'transparent');g.addColorStop(1,'rgba(0,0,0,.58)');ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height)}
+}
+function resizeCanvas(){let [w,h]=($('ratio').value==='16:9'?[16,9]:$('ratio').value==='9:16'?[9,16]:[1,1]),height=+$('size').value;canvas.width=Math.round(height*w/h);canvas.height=height;$('previewMode').textContent=$('ratio').value+' • '+height+'p';if(video.videoWidth)renderFrame(elapsed)}
+$('ratio').onchange=resizeCanvas;$('size').onchange=resizeCanvas;
+function updateList(){let list=$('clipList');list.innerHTML='';clips.forEach((c,i)=>{let d=document.createElement('div');d.className='clip';d.innerHTML='<div><strong></strong><small class="duration"></small><div class="trim"><label class="field">In (sec)<input type="number" min="0" step=".1" class="in"></label><label class="field">Out (sec)<input type="number" min=".1" step=".1" class="out"></label></div></div><div class="clip-actions"><button class="up">↑</button><button class="down">↓</button><button class="remove">×</button></div>';d.querySelector('strong').textContent=(i+1)+'. '+c.file.name;d.querySelector('.duration').textContent='Source '+fmt(c.duration)+' • timeline '+fmt(c.end-c.start);let a=d.querySelector('.in'),b=d.querySelector('.out');a.value=c.start;b.value=c.end;b.max=c.duration;a.onchange=()=>{c.start=Math.max(0,Math.min(+a.value,c.end-.1));updateList()};b.onchange=()=>{c.end=Math.max(c.start+.1,Math.min(c.duration,+b.value));updateList()};d.querySelector('.up').onclick=()=>{if(i){[clips[i-1],clips[i]]=[clips[i],clips[i-1]];updateList()}};d.querySelector('.down').onclick=()=>{if(i<clips.length-1){[clips[i+1],clips[i]]=[clips[i],clips[i+1]];updateList()}};d.querySelector('.remove').onclick=()=>{URL.revokeObjectURL(c.url);clips.splice(i,1);updateList()};list.append(d)});if(!clips.length)list.innerHTML='<div class="hint">No clips yet. Add two or more clips to build a sequence.</div>';$('totalTime').textContent=fmt(total());$('exportBtn').disabled=!clips.length}
+$('addClipsBtn').onclick=()=>$('clipsInput').click();
+$('clipsInput').onchange=async e=>{for(const file of e.target.files){let url=URL.createObjectURL(file),v=document.createElement('video');v.preload='metadata';v.src=url;await new Promise(res=>{v.onloadedmetadata=res;v.onerror=res});if(v.duration&&Number.isFinite(v.duration))clips.push({file,url,duration:v.duration,start:0,end:v.duration});else URL.revokeObjectURL(url)}updateList();$('emptyHint').hidden=!!clips.length;e.target.value='';if(clips.length)loadClip(0)};
+function loadClip(i,seek=true){if(!clips[i])return;currentIndex=i;video.src=clips[i].url;video.load();video.onloadedmetadata=()=>{if(seek)video.currentTime=clips[i].start;video.pause();renderFrame(elapsed)}}
+function timelineAt(t){let p=0;for(let i=0;i<clips.length;i++){let dur=clips[i].end-clips[i].start;if(t<p+dur)return {i,local:clips[i].start+t-p};p+=dur}return {i:clips.length-1,local:clips.at(-1)?.end||0}}
+function tick(now){if(!playing)return;elapsed=(now-startAt)/1000;let pos=timelineAt(elapsed);if(pos.i!==currentIndex){loadClip(pos.i,false)}let c=clips[pos.i];if(c&&Math.abs(video.currentTime-pos.local)>.18)video.currentTime=pos.local;if(c&&video.paused)video.play().catch(()=>{});renderFrame(elapsed);if(elapsed>=total()){stop();return}raf=requestAnimationFrame(tick)}
+function play(){if(!clips.length)return;playing=true;startAt=performance.now()-elapsed*1000;let p=timelineAt(elapsed);loadClip(p.i,false);video.currentTime=p.local;video.play().catch(()=>{});$('playBtn').textContent='Ⅱ Pause';raf=requestAnimationFrame(tick)}
+function stop(){playing=false;cancelAnimationFrame(raf);video.pause();$('playBtn').textContent='▶ Preview';setStatus('Preview stopped at '+fmt(elapsed))}
+$('playBtn').onclick=()=>{if(playing){stop()}else{if(elapsed>=total())elapsed=0;play()}};$('stopBtn').onclick=()=>{stop();elapsed=0;if(clips.length)loadClip(0);renderFrame(0)};
+$('audioInput').onchange=e=>{if(audioUrl)URL.revokeObjectURL(audioUrl);audioFile=e.target.files[0]||null;audioUrl=audioFile?URL.createObjectURL(audioFile):null;$('audioName').textContent=audioFile?audioFile.name+' • '+(audioFile.size/1024/1024).toFixed(1)+' MB':'No audio track loaded.'};
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+$('exportBtn').onclick=async()=>{if(!clips.length||!canvas.captureStream||!window.MediaRecorder){$('exportStatus').textContent='This browser does not support local video export. Try the latest Chrome.';return}stop();elapsed=0;resizeCanvas();$('exportBtn').disabled=true;$('exportStatus').textContent='Preparing export…';$('progress').style.width='0%';let stream=canvas.captureStream(30),audioDestination=null,ctxAudio=null,audioEl=null;
+try{if(audioUrl){ctxAudio=new (window.AudioContext||window.webkitAudioContext)();await ctxAudio.resume();audioEl=new Audio(audioUrl);audioEl.currentTime=+$('audioStart').value||0;audioEl.volume=0;let source=ctxAudio.createMediaElementSource(audioEl);let gain=ctxAudio.createGain();gain.gain.value=+$('audioVol').value/100;source.connect(gain);gain.connect(ctxAudio.destination);audioDestination=ctxAudio.createMediaStreamDestination();gain.connect(audioDestination);audioDestination.stream.getAudioTracks().forEach(t=>stream.addTrack(t));}
+let mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>MediaRecorder.isTypeSupported(x))||'';mediaRecorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:5000000}:{});recorded=[];mediaRecorder.ondataavailable=e=>{if(e.data.size)recorded.push(e.data)};let done=new Promise((resolve,reject)=>{mediaRecorder.onstop=resolve;mediaRecorder.onerror=reject});mediaRecorder.start(500);if(audioEl)await audioEl.play().catch(()=>{});let t0=performance.now(),duration=total();for(let i=0;i<clips.length;i++){let c=clips[i];loadClip(i,false);await new Promise((resolve,reject)=>{video.onseeked=resolve;video.onerror=reject;video.currentTime=c.start});await video.play().catch(()=>{});let start=performance.now();while((performance.now()-start)/1000<c.end-c.start){let local=c.start+(performance.now()-start)/1000;renderFrame((t0-startAt)/1000+(performance.now()-t0)/1000);if(Math.abs(video.currentTime-local)>.12)video.currentTime=local;$('progress').style.width=Math.min(99,((clips.slice(0,i).reduce((n,x)=>n+x.end-x.start,0)+(performance.now()-start)/1000)/duration)*100)+'%';await wait(30)}video.pause()}if(audioEl)audioEl.pause();mediaRecorder.stop();await done;let blob=new Blob(recorded,{type:mediaRecorder.mimeType||'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='anime-edit-studio-'+Date.now()+'.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);$('progress').style.width='100%';$('exportStatus').textContent='Export complete • '+(blob.size/1024/1024).toFixed(1)+' MB • WebM';}catch(err){$('exportStatus').textContent='Export failed: '+err.message+' • Try fewer/shorter clips or 540p.'}finally{if(ctxAudio)ctxAudio.close();$('exportBtn').disabled=!clips.length}};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});$('installBtn').onclick=async()=>{if(installPrompt){installPrompt.prompt();installPrompt=null}};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+resizeCanvas();ctx.fillStyle='#03050a';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#9eabc3';ctx.font='24px system-ui';ctx.textAlign='center';ctx.fillText('IMPORT CLIPS TO START',canvas.width/2,canvas.height/2);
+</script>
+</body></html>
